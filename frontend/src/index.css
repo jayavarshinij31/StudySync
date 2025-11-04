@@ -1,0 +1,129 @@
+/* --- Vite/Global Resets (Modified) --- */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  /* Removed Vite's restrictive centering styles */
+  margin: 0;
+  padding: 0; 
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f4f4f9; /* Light background for contrast */
+  color: #333;
+}
+
+h1, h2, h3 {
+  line-height: 1.1;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+a {
+  font-weight: 500;
+  color: #007bff; /* Use primary color for links */
+  text-decoration: none;
+}
+a:hover {
+  color: #0056b3;
+}
+
+/* --- Layout and Component Styles (Added) --- */
+
+.container {
+  max-width: 1000px;
+  margin: 20px auto; /* Centers content with space around it */
+  padding: 0 20px;
+}
+
+/* Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #007bff; /* Primary Blue */
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-bottom: 3px solid #0056b3;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  margin: 0; /* Remove default margin */
+  padding: 0; /* Remove default padding */
+}
+
+.navbar ul li a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 1rem;
+  cursor: pointer;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Form & Input Styles */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+button, input[type="submit"] {
+  /* Overriding the default dark button with a colored one */
+  background: #007bff;
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 5px;
+  font-family: inherit; /* Inherit font from body */
+}
+
+button:hover, input[type="submit"]:hover {
+  background: #0056b3;
+}
+
+/* Notes Dashboard Styles (NoteItem uses inline styles currently) */
+.notes-list div {
+    background: #fff;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Specific styling for the rich text editor container */
+.quill {
+  margin-bottom: 20px;
+}
+
+.dashboard-layout {
+    /* Ensures the columns look right */
+    grid-template-columns: 2fr 1fr; 
+}
+
+@media (max-width: 768px) {
+    /* Stacks columns vertically on smaller screens */
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+}
